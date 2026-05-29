@@ -12,7 +12,7 @@ Health systems often compare structurally incomparable vendor bids without norma
 
 ## What BiotraxIQ Does
 
-BiotraxIQ is a SaaS platform for hospital CFOs and procurement teams that normalizes RFP responses, surfaces hidden cost exposure, and turns complex service procurements into auditable decisions.
+BiotraxIQ is a clinical engineering intelligence platform for hospital CFOs and procurement teams that normalizes RFP responses, surfaces hidden cost exposure, and turns complex service procurements into auditable decisions.
 
 ### Four Integrated Modules
 
@@ -24,13 +24,9 @@ BiotraxIQ is a SaaS platform for hospital CFOs and procurement teams that normal
 
 **Financial Intelligence** — Parses hospital spend data, maps costs to device classes and coverage tiers, and projects savings against benchmark pricing.
 
-### Key Numbers
-
-- **6,580 backend tests** passing
-- **293 frontend tests defined**
-- **28-stage analysis pipeline** orchestrated end-to-end
-- **331 device classes**, **96 OEM profiles**, and **17 vendor profiles** in the shared reference catalog
-- **9 hidden cost detection patterns**, **8 weighted scoring categories**, and **10,000 Monte Carlo iterations** per simulation
+- **28-stage analysis pipeline**
+- **500+ device classes**, **200+ OEM profiles** in the shared reference catalog
+- **9 hidden cost detection patterns**, **8 weighted scoring categories**, and **10,000 Monte Carlo iterations** per simulation (probe pool exhaustion, staffing)
 
 ### Architecture
 
@@ -57,9 +53,6 @@ flowchart TB
 
 The intake engine is deterministic — no LLM dependency for data loading, column mapping, or vendor identification.
 
-### Impact
-
-**$26M+ in identified savings** across **$296M+ in analyzed spend** — spanning orthopedic implants, biomedical equipment services, biologics, radiology, and clinical engineering contracts.
 
 ### Request Access
 
