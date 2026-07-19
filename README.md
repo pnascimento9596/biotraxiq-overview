@@ -1,65 +1,88 @@
 # BiotraxIQ
 
-**Clinical Engineering Intelligence Platform**
+BiotraxIQ is a private, access-controlled product for hospital finance, procurement, and HTM teams. This repository provides a public overview of the product and its current scope.
 
-*Patent pending.*
+## What it covers
 
----
+BiotraxIQ connects five groups of source data that are often reviewed separately:
 
-## The Problem
+- RFP bids, pricing schedules, proposals, and operational responses
+- Medical equipment inventories
+- CMMS work orders and maintenance actuals
+- AP and PO spend extracts
+- Service contracts and supporting documents
 
-Health systems often compare structurally incomparable vendor bids without normalizing pricing model differences, coverage gaps, OEM markup, or ghost asset inflation. As a result, multi-million-dollar clinical engineering procurement decisions can be made on incomplete data rather than a common, auditable basis.
+The platform keeps source identity and workspace scope attached to the analysis. Missing, partial, or contradictory evidence remains visible rather than being replaced with a zero or a guessed result.
 
-## What BiotraxIQ Does
+## Procurement and RFP analysis
 
-BiotraxIQ is a clinical engineering intelligence platform for hospital CFOs and procurement teams that normalizes RFP responses, surfaces hidden cost exposure, and turns complex service procurements into auditable decisions.
+The RFP workflow uses deterministic intake and a multi-stage analysis pipeline to compare vendor proposals that use different pricing and coverage models.
 
-### Four Integrated Modules
+It includes:
 
-**RFP Analysis** — Normalizes vendor bids, detects hidden costs, applies weighted scoring, runs Monte Carlo simulation, and projects 5-year TCO. It compares bids across pricing models on a common basis.
+- Bid and pricing-model normalization
+- Hidden cost, escalation, scope-gap, coverage, transition, and subcontracting analysis
+- Evidence-aware weighted scoring
+- Monte Carlo analysis for TCO, funded pools, and staffing
+- Modality and benchmark analysis
+- Executive summaries and multi-year TCO reporting
+- Corrective revision and vendor-successor workflows that retain analysis lineage
 
-**Inventory Intelligence** — Analyzes equipment fleets using three-tier device classification: OEM-Dependent, Specialized Service, and General Biomed. It identifies ghost assets, maps parent-child relationships, and scores EM risk.
+Cost scoring and head-to-head recommendations are withheld when the available source material does not support a fair comparison.
 
-**Equipment Intelligence** — Parses CMMS work-order data, performs fuzzy device matching, and measures PM compliance, reliability, and cost-per-device performance.
+## Inventory, equipment, and capital planning
 
-**Financial Intelligence** — Parses hospital spend data, maps costs to device classes and coverage tiers, and projects savings against benchmark pricing.
+Inventory Intelligence classifies equipment into OEM-Dependent, Specialized Service, and General Biomed tiers. It also covers EM risk, ghost assets, parent-child relationships, modality analysis, inventory quality, and coverage.
 
-- **28-stage analysis pipeline**
-- **500+ device classes**, **200+ OEM profiles** in the shared reference catalog
-- **9 hidden cost detection patterns**, **8 weighted scoring categories**, and **10,000 Monte Carlo iterations** per simulation (probe pool exhaustion, staffing)
+Equipment Intelligence connects CMMS work orders to the classified fleet. It covers PM compliance, reliability, work-order volume, maintenance cost, labor and parts signals, lifecycle enrichment, warranty status, end-of-life exposure, and capital-planning recommendations.
 
-### Architecture
+Unavailable acquisition or maintenance costs remain unavailable. They are not converted into synthetic zeroes.
+
+## Financial intelligence
+
+The financial workflow handles AP and PO source files with explicit source type and fiscal-year semantics. It maps spend to device classes, service tiers, and coverage tiers, then supports benchmark and OEM-versus-ISO scenarios.
+
+Savings and cost opportunities carry provenance and source-coverage disclosure. AP and PO sources are not blended indiscriminately.
+
+## Contract intelligence
+
+Service-contract workflows cover document intake, section and clause extraction, SLA and term analysis, coverage review, gap detection, risk analysis, contract comparison, cost estimation, and source-grounded redline workflows.
+
+The product does not replace legal review. If the underlying contract evidence is unavailable, the production workflow fails closed rather than returning canned language.
+
+## Ask BiotraxIQ and MCP
+
+Ask BiotraxIQ provides workspace-scoped chat across inventory, equipment, spend, contracts, TCO, and analysis results. The same governed read and artifact tools are available through an authenticated MCP endpoint.
+
+Current tool workflows can generate PDF and XLSX artifacts. Model input cannot widen the user, workspace, hospital, or facility scope, and tool results retain provenance.
+
+## Platform
+
+The product includes role-aware workspaces, hospital and facility scope, user invitations, analysis upload and retry, archival and revision workflows, notifications, durable exports, administration, monitoring, and deployment readiness checks.
+
+### Technology
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/Base UI |
+| Backend | Python 3.11, FastAPI, Pydantic v2, SQLAlchemy, Alembic |
+| Data | Neon PostgreSQL and S3-compatible object storage |
+| AI | Task-routed Anthropic workflows behind deterministic intake and typed contracts |
+| Interfaces | REST, OpenAPI, streamed chat, MCP, PDF, DOCX, and XLSX |
+| Deployment | Vercel and Render |
 
 ```mermaid
-flowchart TB
-    subgraph Frontend["Frontend · Vercel"]
-        UI["Next.js 16 · Tailwind v4 · shadcn/ui"]
-    end
-    subgraph Backend["Backend · Render"]
-        API["FastAPI · Pydantic v2"]
-        Pipeline["28-Stage Analysis Pipeline"]
-        Router["Claude API ModelRouter"]
-    end
-    subgraph Data
-        DB[("Neon PostgreSQL")]
-        Catalog["Reference Catalog"]
-    end
-    UI --> API
-    API --> Pipeline
-    Pipeline --> Router
-    Pipeline --> DB
-    Pipeline --> Catalog
+flowchart LR
+    Sources["RFPs, inventory, CMMS, spend, contracts"] --> Intake["Deterministic intake and identity"]
+    Intake --> Analysis["Procurement, fleet, finance, contract, and TCO analysis"]
+    Analysis --> Evidence["Provenance and typed availability"]
+    Evidence --> Product["Dashboards, reports, chat, and MCP"]
 ```
 
-The intake engine is deterministic — no LLM dependency for data loading, column mapping, or vendor identification.
+## Access
 
+[Open BiotraxIQ](https://biotraxiq.vercel.app/) · [Request a demo](mailto:paulo@pnascimento.dev)
 
-### Request Access
-
-📩 **[Request a demo](mailto:paulo@pnascimento.dev)**
-
----
-
-This is a showcase repository. Source code is maintained in a private repository.
+This is a showcase repository. The source code is maintained privately.
 
 Built by [Paulo Nascimento](https://github.com/pnascimento9596)
