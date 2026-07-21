@@ -1,88 +1,132 @@
-# BiotraxIQ
+<div align="center">
+  <img
+    src="assets/biotraxiq-logo-horizontal.png"
+    alt="BiotraxIQ"
+    width="520"
+  />
 
-BiotraxIQ is a private, access-controlled product for hospital finance, procurement, and HTM teams. This repository provides a public overview of the product and its current scope.
+  <h3>Evidence in. Defensible decisions out.</h3>
 
-## What it covers
+  <p>
+    Audit-ready procurement intelligence for healthcare technology management.
+  </p>
 
-BiotraxIQ connects five groups of source data that are often reviewed separately:
+  <p>
+    <a href="#capabilities">Capabilities</a> ·
+    <a href="#auditability-by-design">Auditability</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#methodology-at-a-glance">Methodology</a> ·
+    <a href="#access">Access</a>
+  </p>
 
-- RFP bids, pricing schedules, proposals, and operational responses
-- Medical equipment inventories
-- CMMS work orders and maintenance actuals
-- AP and PO spend extracts
-- Service contracts and supporting documents
+  <p>
+    <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&amp;logoColor=white" />
+    <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-111827?logo=nextdotjs&amp;logoColor=white" />
+    <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.136-009688?logo=fastapi&amp;logoColor=white" />
+    <img alt="PostgreSQL 16" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&amp;logoColor=white" />
+    <img alt="Proprietary license" src="https://img.shields.io/badge/license-proprietary-B7791F" />
+  </p>
+</div>
 
-The platform keeps source identity and workspace scope attached to the analysis. Missing, partial, or contradictory evidence remains visible rather than being replaced with a zero or a guessed result.
+![BiotraxIQ turns RFPs, inventory, work orders, spend, and contracts into governed procurement decisions](assets/biotraxiq-intelligence-flow.png)
 
-## Procurement and RFP analysis
+<p align="center">
+  <em>One evidence chain—from source files to normalized analysis, modeled risk, and an auditable award decision.</em>
+</p>
 
-The RFP workflow uses deterministic intake and a multi-stage analysis pipeline to compare vendor proposals that use different pricing and coverage models.
+BiotraxIQ helps hospital finance, supply chain, and clinical engineering teams evaluate medical-equipment service strategies with confidence. It brings RFP responses, device inventories, CMMS work orders, spend extracts, contracts, benchmark evidence, and vendor profiles into one governed analytical workflow.
 
-It includes:
+The platform is built for a difficult reality: service bids rarely describe the same scope in the same units. Pass-through pricing, flat fees, funded pools, exclusions, coverage gaps, and incomplete source data can make the lowest-looking bid materially different from the lowest-risk five-year decision.
 
-- Bid and pricing-model normalization
-- Hidden cost, escalation, scope-gap, coverage, transition, and subcontracting analysis
-- Evidence-aware weighted scoring
-- Monte Carlo analysis for TCO, funded pools, and staffing
-- Modality and benchmark analysis
-- Executive summaries and multi-year TCO reporting
-- Corrective revision and vendor-successor workflows that retain analysis lineage
+> **The question BiotraxIQ answers:** Which option actually costs less over time, where is the hidden exposure, and what should the hospital negotiate before award?
 
-Cost scoring and head-to-head recommendations are withheld when the available source material does not support a fair comparison.
+## Capabilities
 
-## Inventory, equipment, and capital planning
+BiotraxIQ combines four intelligence modules on a shared device catalog, evidence model, and analytical pipeline.
 
-Inventory Intelligence classifies equipment into OEM-Dependent, Specialized Service, and General Biomed tiers. It also covers EM risk, ghost assets, parent-child relationships, modality analysis, inventory quality, and coverage.
+| Module | Evidence in | Decisions out |
+|---|---|---|
+| **RFP Analysis** | Vendor proposals, pricing schedules, inventories, and supporting exhibits | Bid normalization, hidden-cost flags, weighted scoring, Monte Carlo simulation, five-year TCO, and negotiation priorities |
+| **Inventory Intelligence** | Device inventories and equipment attributes | Three-tier service classification, parent-child mapping, ghost-asset detection, modality views, risk scoring, and hybrid-service scenarios |
+| **Equipment Intelligence** | CMMS work orders and maintained-equipment records | Device matching, PM compliance, reliability signals, service history, and cost-per-device analysis |
+| **Financial Intelligence** | AP/spend extracts, benchmark rates, and coverage mappings | Governed spend scope, benchmark comparisons, derived cost scenarios, and evidence-backed savings opportunities |
 
-Equipment Intelligence connects CMMS work orders to the classified fleet. It covers PM compliance, reliability, work-order volume, maintenance cost, labor and parts signals, lifecycle enrichment, warranty status, end-of-life exposure, and capital-planning recommendations.
+### A governed analytical workflow
 
-Unavailable acquisition or maintenance costs remain unavailable. They are not converted into synthetic zeroes.
+1. **Ingest deterministically.** File type, columns, vendor identity, and source structure are resolved without putting an LLM in the intake path.
+2. **Normalize the evidence.** Pricing bases, device identity, coverage, and vendor structures are converted into typed, comparable contracts.
+3. **Classify the fleet.** Equipment is evaluated as OEM-dependent, specialized service, general biomed, or explicitly unclassified when the evidence is insufficient.
+4. **Analyze cost and risk.** The 28-stage pipeline applies hidden-cost detection, scoring, simulation, benchmark comparisons, modality analysis, and TCO projection.
+5. **Preserve provenance.** Source artifacts, admitted inputs, bindings, revisions, and derived outputs remain traceable through the decision.
+6. **Deliver decision-ready outputs.** Operators receive interactive analysis plus client-ready PDF and Excel reporting.
 
-## Financial intelligence
-
-The financial workflow handles AP and PO source files with explicit source type and fiscal-year semantics. It maps spend to device classes, service tiers, and coverage tiers, then supports benchmark and OEM-versus-ISO scenarios.
-
-Savings and cost opportunities carry provenance and source-coverage disclosure. AP and PO sources are not blended indiscriminately.
-
-## Contract intelligence
+### Contract intelligence
 
 Service-contract workflows cover document intake, section and clause extraction, SLA and term analysis, coverage review, gap detection, risk analysis, contract comparison, cost estimation, and source-grounded redline workflows.
 
 The product does not replace legal review. If the underlying contract evidence is unavailable, the production workflow fails closed rather than returning canned language.
 
-## Ask BiotraxIQ and MCP
+### Ask BiotraxIQ and MCP
 
 Ask BiotraxIQ provides workspace-scoped chat across inventory, equipment, spend, contracts, TCO, and analysis results. The same governed read and artifact tools are available through an authenticated MCP endpoint.
 
 Current tool workflows can generate PDF and XLSX artifacts. Model input cannot widen the user, workspace, hospital, or facility scope, and tool results retain provenance.
 
-## Platform
+## Auditability by design
 
-The product includes role-aware workspaces, hospital and facility scope, user invitations, analysis upload and retry, archival and revision workflows, notifications, durable exports, administration, monitoring, and deployment readiness checks.
+BiotraxIQ treats evidence quality as part of the product contract, not as a reporting footnote.
 
-### Technology
+- **No fabricated certainty.** Missing or unusable evidence remains typed as unavailable; a genuine measured zero remains zero.
+- **Deterministic intake.** Data loading, column mapping, and vendor identification do not depend on model availability.
+- **Explicit provenance.** Human-facing figures are tied to source evidence, computation basis, or a clearly labeled demo origin.
+- **Separated financial lenses.** Benchmark-vs-bid, actuals-vs-bid, and attribution analyses are never blended into a synthetic “total savings” figure.
+- **Read-time financial derivation.** Computed costs are derived and cached server-side rather than persisted into analytical snapshots.
+- **Governed revisions.** Corrections are append-only, predecessor-aware, and protected by database constraints and audit records.
+- **Tenant-safe access.** Hospital and Workspace boundaries are enforced at the API and persistence layers.
+- **Fail-honest behavior.** Contract gaps, malformed payloads, partial extraction, and model unavailability are surfaced explicitly instead of silently defaulted.
 
-| Layer | Technology |
+## Architecture
+
+| Layer | Implementation |
 |---|---|
-| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/Base UI |
-| Backend | Python 3.11, FastAPI, Pydantic v2, SQLAlchemy, Alembic |
-| Data | Neon PostgreSQL and S3-compatible object storage |
-| AI | Task-routed Anthropic workflows behind deterministic intake and typed contracts |
-| Interfaces | REST, OpenAPI, streamed chat, MCP, PDF, DOCX, and XLSX |
-| Deployment | Vercel and Render |
+| **Web application** | Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Recharts |
+| **API** | Python 3.11, FastAPI, Pydantic v2, SQLAlchemy, JWT authentication with HttpOnly cookies |
+| **Data** | PostgreSQL 16-compatible schema, Alembic migrations, governed snapshot and source-artifact models |
+| **Analytics** | Typed 28-stage pipeline for intake, normalization, classification, risk detection, scoring, simulation, and reporting |
+| **Model routing** | Anthropic models behind a task-aware router for bounded downstream classification and analysis; deterministic intake remains model-free |
+| **Reporting** | FPDF2 for PDF generation and openpyxl for branded Excel workbooks |
+| **Production** | Vercel frontend, Render API, Neon PostgreSQL, and S3-compatible snapshot storage |
 
-```mermaid
-flowchart LR
-    Sources["RFPs, inventory, CMMS, spend, contracts"] --> Intake["Deterministic intake and identity"]
-    Intake --> Analysis["Procurement, fleet, finance, contract, and TCO analysis"]
-    Analysis --> Evidence["Provenance and typed availability"]
-    Evidence --> Product["Dashboards, reports, chat, and MCP"]
-```
+The API and frontend share generated OpenAPI contracts. Production readiness is separate from process liveness and verifies database, migration, and object-store dependencies without turning those dependencies into restart health checks.
+
+## Methodology at a glance
+
+### Three-tier equipment classification
+
+| Tier | Service posture | Typical examples |
+|---|---|---|
+| **OEM-dependent** | Manufacturer service is generally required | Surgical robotics, linear accelerators, cath-lab systems, PET/CT |
+| **Specialized service** | Advanced expertise is required; qualified ISOs may compete | CT, MRI, high-end ultrasound, anesthesia, ventilators |
+| **General biomed** | Standard BMET capability can support the equipment | Infusion pumps, patient monitors, defibrillators, beds, scales |
+
+Classification uses governed YAML rules and Fennigkoh-Smith-style EM risk inputs. Insufficient evidence remains explicitly unclassified and is excluded from tier-based cost allocation.
+
+### RFP scoring
+
+The scoring model evaluates cost, technical capability, transition planning, operational readiness, references and experience, innovation, cybersecurity, and regulatory compliance. Pain-point adjustments reallocate weight without changing the total, and non-comparable pricing is omitted from cost scoring rather than forced into a synthetic rank.
 
 ## Access
 
 [Open BiotraxIQ](https://biotraxiq.vercel.app/) · [Request a demo](mailto:paulo@pnascimento.dev)
 
-This is a showcase repository. The source code is maintained privately.
+This is a public showcase repository. The application source code is maintained privately.
 
-Built by [Paulo Nascimento](https://github.com/pnascimento9596)
+## License
+
+BiotraxIQ is proprietary software. All rights reserved.
+
+*Patent pending.*
+
+## Author
+
+**[Paulo Nascimento](https://github.com/pnascimento9596)**
