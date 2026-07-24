@@ -13,6 +13,7 @@
 
   <p>
     <a href="#capabilities">Capabilities</a> ·
+    <a href="#agent-workspace">Agent Workspace</a> ·
     <a href="#auditability-by-design">Auditability</a> ·
     <a href="#architecture">Architecture</a> ·
     <a href="#methodology-at-a-glance">Methodology</a> ·
@@ -40,16 +41,19 @@ The platform is built for a difficult reality: service bids rarely describe the 
 
 > **The question BiotraxIQ answers:** Which option actually costs less over time, where is the hidden exposure, and what should the hospital negotiate before award?
 
+BiotraxIQ is a private, access-controlled product. This repository is its public product overview; application source code and operational documentation are maintained privately.
+
 ## Capabilities
 
-BiotraxIQ combines four intelligence modules on a shared device catalog, evidence model, and analytical pipeline.
+BiotraxIQ combines four intelligence modules and a governed Agent Workspace on a shared device catalog, evidence model, and analytical pipeline.
 
 | Module | Evidence in | Decisions out |
 |---|---|---|
 | **RFP Analysis** | Vendor proposals, pricing schedules, inventories, and supporting exhibits | Bid normalization, hidden-cost flags, weighted scoring, Monte Carlo simulation, five-year TCO, and negotiation priorities |
 | **Inventory Intelligence** | Device inventories and equipment attributes | Three-tier service classification, parent-child mapping, ghost-asset detection, modality views, risk scoring, and hybrid-service scenarios |
 | **Equipment Intelligence** | CMMS work orders and maintained-equipment records | Device matching, PM compliance, reliability signals, service history, and cost-per-device analysis |
-| **Financial Intelligence** | AP/spend extracts, benchmark rates, and coverage mappings | Governed spend scope, benchmark comparisons, derived cost scenarios, and evidence-backed savings opportunities |
+| **Financial Intelligence** | AP/PO extracts, benchmark rates, contracts, and coverage mappings | Governed spend scope, benchmark comparisons, derived cost scenarios, renewal visibility, and evidence-backed savings opportunities |
+| **Agent Workspace** | Authorized RFP, inventory, equipment, spend, contract, benchmark, and TCO evidence | Workspace-scoped questions, source-aware answer cards, durable advisory memory, daily briefings, and governed PDF/XLSX artifacts |
 
 ### A governed analytical workflow
 
@@ -66,11 +70,29 @@ Service-contract workflows cover document intake, section and clause extraction,
 
 The product does not replace legal review. If the underlying contract evidence is unavailable, the production workflow fails closed rather than returning canned language.
 
-### Ask BiotraxIQ and MCP
+## Agent Workspace
 
-Ask BiotraxIQ provides workspace-scoped chat across inventory, equipment, spend, contracts, TCO, and analysis results. The same governed read and artifact tools are available through an authenticated MCP endpoint.
+The Agent Workspace turns BiotraxIQ's governed analytical services into an evidence-aware operating surface. Ask BiotraxIQ can investigate a procurement question across RFP results, device inventory, CMMS history, AP/PO spend, contracts, benchmark opportunities, and TCO without detaching the answer from the active Workspace or the evidence that produced it.
 
-Current tool workflows can generate PDF and XLSX artifacts. Model input cannot widen the user, workspace, hospital, or facility scope, and tool results retain provenance.
+| Capability | What it enables | Control boundary |
+|---|---|---|
+| **Governed tool use** | Selects purpose-built read tools for analysis summaries, inventory, equipment, spend, contracts, device/OEM/vendor lookup, benchmark opportunities, and term/TCO views | The server derives Workspace, hospital, facility, and user scope; prompt text cannot widen it |
+| **Evidence-first answers** | Streams narrative and structured answer cards with exact sources, data-as-of dates, safe deep links, and visible Extracted / Computed / AI-narrated trust tiers | Missing, ambiguous, unauthorized, or unsupported facts remain explicitly unavailable |
+| **Workspace memory and skills** | Can retain explicit user preferences as advisory memory and load bounded product skills for more relevant assistance | Memory is Workspace-scoped, reviewable, deletable, and never authoritative over source evidence |
+| **Decision artifacts** | Produces source-bound PDF and XLSX outputs and an on-demand daily report covering renewals, recent analyses, and open benchmark opportunities | Artifact values are copied from governed tool results; absent fields render as unavailable |
+| **Shared agent tool layer** | Exposes the same authorized analytical tools through the in-product assistant and authenticated MCP endpoint | Role and per-view capabilities gate discovery and execution across both interfaces |
+
+```mermaid
+flowchart LR
+    Question["Operator question"] --> Scope["Server-derived Workspace and role scope"]
+    Scope --> Tools["Governed analytical tools"]
+    Tools --> Evidence["Typed facts, provenance, and availability"]
+    Evidence --> Answers["Answer cards and source links"]
+    Evidence --> Artifacts["PDF, XLSX, and daily reports"]
+    Memory["Advisory memory and product skills"] -. context only .-> Tools
+```
+
+This design makes the assistant useful for real operational follow-through while keeping the analytical system—not model prose—the authority for facts and financial values.
 
 ## Auditability by design
 
@@ -82,7 +104,7 @@ BiotraxIQ treats evidence quality as part of the product contract, not as a repo
 - **Separated financial lenses.** Benchmark-vs-bid, actuals-vs-bid, and attribution analyses are never blended into a synthetic “total savings” figure.
 - **Read-time financial derivation.** Computed costs are derived and cached server-side rather than persisted into analytical snapshots.
 - **Governed revisions.** Corrections are append-only, predecessor-aware, and protected by database constraints and audit records.
-- **Tenant-safe access.** Hospital and Workspace boundaries are enforced at the API and persistence layers.
+- **Tenant-safe access.** Hospital, Workspace, facility, role, and view boundaries are enforced by the API and persistence layers.
 - **Fail-honest behavior.** Contract gaps, malformed payloads, partial extraction, and model unavailability are surfaced explicitly instead of silently defaulted.
 
 ## Architecture
